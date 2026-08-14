@@ -50,6 +50,7 @@ export const login = async (req: Request, res: Response) => {
       return res.status(401).json({ success: false, message: 'Invalid credentials' });
     }
 
+    // JWT issuance & verification Implementation (Issuance)
     const token = jwt.sign(
       { userId: user.id, email: user.email },
       JWT_SECRET,

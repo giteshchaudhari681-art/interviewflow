@@ -25,6 +25,7 @@ export const authenticate = (req: AuthRequest, res: Response, next: NextFunction
   }
 
   try {
+    // JWT issuance & verification Implementation (Verification)
     const decoded = jwt.verify(token, JWT_SECRET) as { userId: string, email: string };
     req.user = {
       userId: decoded.userId,

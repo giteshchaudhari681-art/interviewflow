@@ -60,6 +60,9 @@ export default async function DashboardPage() {
               Data: {cacheStatus}
             </span>
           )}
+          <Link href="/js-demo">
+            <Button variant="outline">JS Demo</Button>
+          </Link>
           <Link href="/interviews/new">
             <Button>New Interview</Button>
           </Link>

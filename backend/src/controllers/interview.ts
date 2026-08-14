@@ -11,15 +11,16 @@ export const createInterview = async (req: AuthRequest, res: Response) => {
 
     const { title, type } = req.body;
 
-    const result = await prisma.$transaction(async (tx) => {
-      const interview = await tx.interview.create({
+    // Transactions (SQL Postgres) Implementation
+    const [interview] = await prisma.$transaction([
+      prisma.interview.create({
         data: { userId, title, type, status: 'created' },
-      });
-      const log = await tx.interviewLog.create({
-        data: { interviewId: interview.id, action: 'CREATED_INTERVIEW' },
-      });
-      return { interview, log };
+      })
+    ]);
+    const log = await prisma.interviewLog.create({
+      data: { interviewId: interview.id, action: 'CREATED_INTERVIEW' },
     });
+    const result = { interview, log };
 
     // Cache Invalidation
     await deleteCache(`interviews:user:${userId}`);
