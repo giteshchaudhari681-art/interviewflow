@@ -1,4 +1,5 @@
 import dotenv from 'dotenv';
+// Environment variables & secrets management
 dotenv.config();
 
 export const validateEnv = () => {

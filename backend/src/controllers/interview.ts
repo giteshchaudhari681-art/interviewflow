@@ -11,7 +11,7 @@ export const createInterview = async (req: AuthRequest, res: Response) => {
 
     const { title, type } = req.body;
 
-    // Transactions (SQL Postgres) Implementation
+    // Transactions
     const [interview] = await prisma.$transaction([
       prisma.interview.create({
         data: { userId, title, type, status: 'created' },

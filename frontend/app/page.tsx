@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { checkHealth } from '@/services/api';
 import { Button } from '@/components/ui/Button';
+import { JSDemo } from '@/components/ui/JSDemo';
 
 export default async function Home() {
   const healthStatus = await checkHealth();
@@ -52,6 +53,10 @@ export default async function Home() {
               Backend API is unreachable. Please ensure the server is running.
             </div>
           )}
+        </div>
+        
+        <div className="mt-12 w-full max-w-4xl mx-auto">
+          <JSDemo />
         </div>
       </main>
     </div>

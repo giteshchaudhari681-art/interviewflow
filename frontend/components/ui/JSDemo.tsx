@@ -11,7 +11,7 @@ export function JSDemo() {
   const addLog = (msg: string) => setLogs(prev => [...prev, msg]);
   const clearLogs = () => setLogs([]);
 
-  // 1. Event Loop Demonstration
+  // JavaScript - Event loop
   const runEventLoop = () => {
     clearLogs();
     addLog('1. Sync: Starting Event Loop Demo');
@@ -27,7 +27,7 @@ export function JSDemo() {
     addLog('2. Sync: Ending Event Loop Demo');
   };
 
-  // 2. Promises vs Callbacks
+  // JavaScript - Promises vs callbacks
   const mockFetchCallback = (cb: (err: any, data: string) => void) => {
     setTimeout(() => cb(null, 'Callback Data Loaded!'), 500);
   };
@@ -51,7 +51,7 @@ export function JSDemo() {
     });
   };
 
-  // 3. Async/Await
+  // JavaScript - async/await
   const runAsyncAwait = async () => {
     clearLogs();
     addLog('Starting sequential awaits...');
@@ -66,7 +66,7 @@ export function JSDemo() {
     addLog(`Concurrent finished in ${Date.now() - start2}ms`);
   };
 
-  // 4. Closures
+  // JavaScript - Closures
   // Factory function that returns a closure maintaining private state
   const createCounter = () => {
     let count = 0; // Private state
@@ -77,7 +77,7 @@ export function JSDemo() {
   };
   const [closureCounter] = useState(() => createCounter());
 
-  // 5. Hoisting
+  // JavaScript - Hoisting
   const runHoisting = () => {
     clearLogs();
     // Function hoisting

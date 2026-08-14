@@ -15,7 +15,7 @@ const FeedbackSchema = new Schema({
 
 const InterviewResponseSchema: Schema = new Schema({
   interviewId: { type: String, required: true },
-  // Embedding relationships (NoSQL Mongo) - Feedback is embedded within the Response
+  // Embedding vs referencing relationships
   feedback: [FeedbackSchema],
   
   // Referencing relationships (NoSQL Mongo) - Evaluator references another collection
