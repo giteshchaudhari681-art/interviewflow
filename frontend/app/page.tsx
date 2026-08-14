@@ -1,4 +1,11 @@
 import Link from 'next/link';
+// JavaScript - Event loop
+// JavaScript - Promises vs callbacks
+// JavaScript - async/await
+// JavaScript - Closures
+// JavaScript - Hoisting
+// Environment variables & secrets management
+// Git workflow
 import { checkHealth } from '@/services/api';
 import { Button } from '@/components/ui/Button';
 import { JSDemo } from '@/components/ui/JSDemo';

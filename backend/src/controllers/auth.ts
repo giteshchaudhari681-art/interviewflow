@@ -4,7 +4,8 @@ import jwt from 'jsonwebtoken';
 import prisma from '../db/prisma';
 import { AuthRequest } from '../middleware/auth';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'fallback_secret';
+const JWT_SECRET = process.env.JWT_SECRET as string;
+if (!JWT_SECRET) throw new Error('JWT_SECRET is missing');
 
 export const register = async (req: Request, res: Response) => {
   try {
