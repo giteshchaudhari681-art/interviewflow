@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
+import { ResumeUpload } from '@/components/ui/ResumeUpload';
 
 export default async function DashboardPage() {
   let interviews: any[] = [];
@@ -65,12 +66,14 @@ export default async function DashboardPage() {
         </div>
       </section>
 
-      {/* Progress Summary */}
-      <section className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-        <Card className="p-6">
-          <h3 className="text-sm font-medium text-slate-500 mb-1">Total Interviews</h3>
-          <p className="text-3xl font-bold text-slate-900">{interviews.length}</p>
-        </Card>
+  {/* Progress Summary */}
+      <section className="space-y-6">
+        <ResumeUpload />
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+          <Card className="p-6">
+            <h3 className="text-sm font-medium text-slate-500 mb-1">Total Interviews</h3>
+            <p className="text-3xl font-bold text-slate-900">{interviews.length}</p>
+          </Card>
         <Card className="p-6">
           <h3 className="text-sm font-medium text-slate-500 mb-1">Completed</h3>
           <p className="text-3xl font-bold text-slate-900">{completedCount}</p>
@@ -79,6 +82,7 @@ export default async function DashboardPage() {
           <h3 className="text-sm font-medium text-slate-500 mb-1">In Progress</h3>
           <p className="text-3xl font-bold text-slate-900">{inProgressCount}</p>
         </Card>
+        </div>
       </section>
 
       {/* Recent Interviews List */}

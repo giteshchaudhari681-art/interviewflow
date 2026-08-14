@@ -1,7 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
-import dotenv from 'dotenv';
+
 import cookieParser from 'cookie-parser';
 import { createServer } from 'http';
 import { Server } from 'socket.io';
@@ -17,6 +17,8 @@ import { register, login, getMe } from './controllers/auth';
 import { createInterview, getInterviews, getInterviewById, updateInterview, deleteInterview, generateQuestions } from './controllers/interview';
 import { fetchChallenge } from './controllers/external';
 import { verifyPayment } from './controllers/payment';
+import { getEventLoopDiagnostic, getAsyncAwaitDiagnostic, getHoistingDiagnostic } from './controllers/diagnostics';
+import { uploadResume, uploadMiddleware } from './controllers/upload';
 
 // Sockets & Jobs
 import { setupInterviewSockets } from './sockets/interview';
@@ -29,8 +31,9 @@ import { validate } from './middleware/validate';
 // Validation Schemas
 import { registerSchema, loginSchema, createInterviewSchema, updateInterviewSchema } from './utils/validation';
 import { generateQuestionsInputSchema } from './utils/aiValidation';
+import { validateEnv } from './config/env';
 
-dotenv.config();
+validateEnv();
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -48,6 +51,8 @@ const strictLimiter = rateLimit({
   max: 20, // Limit sensitive endpoints
 });
 
+import { createRequestLogger } from './middleware/requestLogger';
+
 // Middleware
 app.use(helmet());
 app.use(cors({
@@ -57,6 +62,9 @@ app.use(cors({
 app.use(cookieParser());
 app.use(express.json({ limit: '10kb' })); // Security Hardening: Body limit
 app.use('/api', apiLimiter);
+
+// Closure Demonstration: Apply the configured request logger
+app.use(createRequestLogger('API'));
 
 // Health Check API
 app.get('/api/health', async (req, res) => {
@@ -80,6 +88,16 @@ app.post('/api/auth/register', strictLimiter, validate(registerSchema), register
 app.post('/api/auth/login', strictLimiter, validate(loginSchema), login);
 app.get('/api/auth/me', authenticate, getMe);
 
+// User Profile Routes
+app.post('/api/users/upload-resume', strictLimiter, authenticate, (req, res, next) => {
+  uploadMiddleware.single('file')(req, res, (err) => {
+    if (err) {
+      return res.status(400).json({ success: false, message: err.message });
+    }
+    next();
+  });
+}, uploadResume);
+
 // Interview Routes
 app.post('/api/interviews', authenticate, validate(createInterviewSchema), createInterview);
 app.get('/api/interviews', authenticate, getInterviews);
@@ -93,6 +111,11 @@ app.get('/api/external/challenge', fetchChallenge);
 
 // Payment Routes
 app.post('/api/payments/verify', strictLimiter, authenticate, verifyPayment);
+
+// Diagnostic Routes
+app.get('/api/diagnostics/event-loop', getEventLoopDiagnostic);
+app.get('/api/diagnostics/async-await', getAsyncAwaitDiagnostic);
+app.get('/api/diagnostics/hoisting', getHoistingDiagnostic);
 
 // Error Handling Middleware
 app.use(errorHandler);

@@ -1,6 +1,6 @@
 import { generateQuestionsOutputSchema } from '../utils/aiValidation';
 
-const LLM_API_KEY = process.env.LLM_API_KEY || 'your_llm_api_key_here';
+const LLM_API_KEY = process.env.LLM_API_KEY!;
 
 export const generateInterviewQuestions = async (role: string, difficulty: string, count: number) => {
   // Demonstration of a mock AI generation to allow the interview UI to function properly locally
