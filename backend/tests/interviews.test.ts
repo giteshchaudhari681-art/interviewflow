@@ -1,18 +1,6 @@
-process.env.JWT_SECRET = 'fallback_secret';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import request from 'supertest';
-import express from 'express';
-import { getInterviewById, updateInterview, getInterviews } from '../src/controllers/interview';
-import { authenticate } from '../src/middleware/auth';
-import jwt from 'jsonwebtoken';
-import cookieParser from 'cookie-parser';
 
-const app = express();
-app.use(express.json());
-app.use(cookieParser());
-app.get('/api/interviews', authenticate, getInterviews);
-app.get('/api/interviews/:id', authenticate, getInterviewById);
-app.patch('/api/interviews/:id', authenticate, updateInterview);
+process.env.JWT_SECRET = 'fallback_secret';
 
 vi.mock('../src/db/prisma', () => ({
   default: {
@@ -31,7 +19,21 @@ vi.mock('../src/services/cache', () => ({
   setCache: vi.fn(),
 }));
 
+import request from 'supertest';
+import express from 'express';
+import { getInterviewById, updateInterview, getInterviews } from '../src/controllers/interview';
+import { authenticate } from '../src/middleware/auth';
+import jwt from 'jsonwebtoken';
+import cookieParser from 'cookie-parser';
 import prisma from '../src/db/prisma';
+
+const app = express();
+app.use(express.json());
+app.use(cookieParser());
+app.get('/api/interviews', authenticate, getInterviews);
+app.get('/api/interviews/:id', authenticate, getInterviewById);
+app.patch('/api/interviews/:id', authenticate, updateInterview);
+
 
 describe('Interview & Authorization API', () => {
   beforeEach(() => {
@@ -65,7 +67,12 @@ describe('Interview & Authorization API', () => {
       // The backend simply says "Not found", successfully preventing User A from seeing User B's record.
       expect(res.status).toBe(404);
       expect(prisma.interview.findFirst).toHaveBeenCalledWith({
-        where: { id: '123', userId: 'USER_A' }
+        where: { id: '123', userId: 'USER_A' },
+        include: {
+          user: {
+            select: { id: true, email: true, name: true }
+          }
+        }
       });
     });
 
@@ -81,7 +88,12 @@ describe('Interview & Authorization API', () => {
 
       // Controller must completely ignore body.userId and use token userId
       expect(prisma.interview.findFirst).toHaveBeenCalledWith({
-        where: { id: '123', userId: 'USER_A' } // Still queries using USER_A from token
+        where: { id: '123', userId: 'USER_A' },
+        include: {
+          user: {
+            select: { id: true, email: true, name: true }
+          }
+        }
       });
       expect(res.status).toBe(200);
     });
@@ -102,6 +114,11 @@ describe('Interview & Authorization API', () => {
       expect(res.status).toBe(200);
       expect(prisma.interview.findMany).toHaveBeenCalledWith({
         where: { userId: 'USER_A' },
+        include: {
+          user: {
+            select: { id: true, email: true, name: true }
+          }
+        },
         orderBy: { createdAt: 'desc' }
       });
       expect(res.body.data[0].id).toBe('2');

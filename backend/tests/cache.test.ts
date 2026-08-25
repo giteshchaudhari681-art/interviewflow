@@ -1,6 +1,4 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { getCache, setCache, deleteCache } from '../src/services/cache';
-import redisClient from '../src/services/redis';
 
 vi.mock('../src/services/redis', () => {
   const getMock = vi.fn();
@@ -16,6 +14,10 @@ vi.mock('../src/services/redis', () => {
     getRedisStatus: vi.fn()
   };
 });
+
+import { getCache, setCache, deleteCache } from '../src/services/cache';
+import redisClient from '../src/services/redis';
+
 
 describe('Redis Cache Service', () => {
   beforeEach(() => {

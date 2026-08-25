@@ -7,19 +7,26 @@
 **User Model**
 - `id`: String (UUID, PK)
 - `name`: String
-- `email`: String (Unique)
-- `password`: String (Hashed)
-- `createdAt`: DateTime (Indexed)
-- `interviews`: Relation[]
+- `email`: String (Unique, Indexed)
+- `passwordHash`: String (Bcrypt Hashed)
+- `createdAt`: DateTime
+- `interviews`: Relation[] (1-to-Many to Interview)
+- `payments`: Relation[] (1-to-Many to Payment)
 
 **Interview Model**
 - `id`: String (UUID, PK)
-- `userId`: String (FK, Indexed)
+- `userId`: String (FK -> User.id, Indexed via `@@index([userId])`)
 - `title`: String
 - `type`: String (e.g., 'Backend', 'System Design')
-- `status`: Enum ('Created', 'In Progress', 'Completed')
-- `createdAt`: DateTime
+- `status`: String ('created', 'in_progress', 'completed')
+- `createdAt`: DateTime (Indexed via `@@index([createdAt])`)
 - `updatedAt`: DateTime
+
+**Relational Integrity & Query Performance**:
+- **Foreign Key Enforcement**: `userId` references `User.id` with `ON DELETE CASCADE / RESTRICT` rules to prevent orphaned records.
+- **Indexing Strategy**: B-tree indexes on `userId` and `createdAt` enable `O(log N)` query filtering and sorting in `getInterviews` (`prisma.interview.findMany({ where: { userId }, orderBy: { createdAt: 'desc' } })`).
+- **SQL JOIN Performance**: Prisma relational includes (`include: { user: true }`) compile directly to single SQL `INNER JOIN` queries, avoiding $N+1$ database roundtrips.
+
 
 ### 1.2 MongoDB (Mongoose)
 

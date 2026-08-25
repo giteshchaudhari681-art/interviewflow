@@ -66,8 +66,18 @@ graph TD
 - **MongoDB (via Mongoose)**: Stores unstructured or flexible document data, such as detailed system logs or complex AI prompt/response metadata.
 - **Redis**: Functions as an ultra-fast in-memory cache for API responses (e.g., fetching user interviews) and manages transient live-session state.
 
+### 3.5 PostgreSQL Database Selection & Performance Rationale
+- **Structured Relational Integrity**: Enforces strict ACID compliance, foreign key relations (`userId` foreign keys between `User`, `Interview`, and `Payment`), and unique constraints (`email`).
+- **Query Performance & Indexing**: B-tree indexing on `userId` and `createdAt` optimizes filtered relational queries (`WHERE userId = ? ORDER BY createdAt DESC`) avoiding full table scans.
+- **Relational Joins**: Supports efficient relational JOIN queries across `User`, `Interview`, and `InterviewLog` models via Prisma relation includes and raw SQL `$queryRaw`.
+
+### 3.6 Modular Monolith Integration Rationale
+- **Single Process Efficiency**: Integrates authentication, interview management, Redis caching, and WebSockets within a modular Express architecture without microservice network overhead.
+- **Clean Boundaries**: Decouples API services (`auth.ts`, `interview.ts`, `diagnostics.ts`, `ai.ts`) behind typed service interfaces and Zod validation, ensuring seamless integration between Next.js SSR frontend and Express backend.
+
 ## 4. Key Workflows
 
 1. **Authentication**: Users log in via the REST API. The backend returns an `HttpOnly` cookie for secure SSR data fetching and a JWT payload (in localStorage) exclusively used to authenticate the WebSocket handshake.
 2. **Interview Generation**: The user selects a role and difficulty. The backend requests the LLM API to generate a set of deterministic questions, caches the response in Redis, and stores the interview metadata in PostgreSQL.
 3. **Live Session**: The client upgrades to a WebSocket connection. The backend streams questions one-by-one. The user submits answers, and the backend tracks progress in Redis until the session concludes.
+

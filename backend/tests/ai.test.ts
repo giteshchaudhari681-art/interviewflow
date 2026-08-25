@@ -1,18 +1,6 @@
-process.env.JWT_SECRET = 'fallback_secret';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import request from 'supertest';
-import express from 'express';
-import { generateQuestions } from '../src/controllers/interview';
-import { authenticate } from '../src/middleware/auth';
-import { validate } from '../src/middleware/validate';
-import { generateQuestionsInputSchema } from '../src/utils/aiValidation';
-import jwt from 'jsonwebtoken';
-import cookieParser from 'cookie-parser';
 
-const app = express();
-app.use(express.json());
-app.use(cookieParser());
-app.post('/api/interviews/:id/generate-questions', authenticate, validate(generateQuestionsInputSchema), generateQuestions);
+process.env.JWT_SECRET = 'fallback_secret';
 
 vi.mock('../src/db/prisma', () => ({
   default: {
@@ -27,7 +15,21 @@ vi.mock('../src/services/ai', () => ({
   generateInterviewQuestions: vi.fn()
 }));
 
+import request from 'supertest';
+import express from 'express';
+import { generateQuestions } from '../src/controllers/interview';
+import { authenticate } from '../src/middleware/auth';
+import { validate } from '../src/middleware/validate';
+import { generateQuestionsInputSchema } from '../src/utils/aiValidation';
+import jwt from 'jsonwebtoken';
+import cookieParser from 'cookie-parser';
 import { generateInterviewQuestions } from '../src/services/ai';
+
+const app = express();
+app.use(express.json());
+app.use(cookieParser());
+app.post('/api/interviews/:id/generate-questions', authenticate, validate(generateQuestionsInputSchema), generateQuestions);
+
 
 describe('AI Endpoint API', () => {
   beforeEach(() => {
