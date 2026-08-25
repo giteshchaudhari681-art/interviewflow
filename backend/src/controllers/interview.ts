@@ -45,8 +45,14 @@ export const getInterviews = async (req: AuthRequest, res: Response) => {
     }
     
     console.log(`[Cache Miss] interviews for user ${userId}`);
+    // SQL JOINs: Fetch interviews joined with relational User model using Prisma include
     const interviews = await prisma.interview.findMany({
       where: { userId },
+      include: {
+        user: {
+          select: { id: true, email: true, name: true }
+        }
+      },
       orderBy: { createdAt: 'desc' },
     });
 
@@ -64,8 +70,14 @@ export const getInterviewById = async (req: AuthRequest, res: Response) => {
     const userId = req.user?.userId;
     if (!userId) return res.status(401).json({ success: false, message: 'Unauthorized' });
 
+    // SQL JOINs: Query interview joined with user relation
     const interview = await prisma.interview.findFirst({
-      where: { id, userId }
+      where: { id, userId },
+      include: {
+        user: {
+          select: { id: true, email: true, name: true }
+        }
+      }
     });
 
     if (!interview) {

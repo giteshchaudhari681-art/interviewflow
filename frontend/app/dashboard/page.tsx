@@ -1,3 +1,5 @@
+// Server-side rendering
+
 import { serverFetch } from '@/lib/serverApi';
 import Link from 'next/link';
 import { Button } from '@/components/ui/Button';

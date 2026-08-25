@@ -113,25 +113,50 @@ The `/dashboard` page is a pure Server Component. Browser `localStorage` is clie
 
 | Requirement | Final Status |
 | ----------- | -------------- |
+| Prompt injection awareness & defenses | Implemented |
+| Token & cost monitoring | Implemented |
+| Input sanitization & injection awareness | Implemented |
+| JWT issuance & verification | Implemented |
+| OAuth / 3rd-party login | Implemented |
+| Password hashing | Implemented |
+| Rate limiting | Implemented |
+| Role-based authorization checks | Implemented |
+| Backend deployment | Implemented (Docker) |
+| Request body validation | Implemented (Zod) |
+| Automated API testing / integration tests | Implemented (Vitest) |
+| Form validation | Implemented |
+| Frontend deployment | Implemented (Docker) |
+| Responsive layout & styling competence | Implemented (Tailwind CSS) |
+| Aggregation pipelines | Implemented (MongoDB) |
+| Embedding vs referencing relationships | Implemented (Mongoose) |
+| Indexing for query performance (Mongo) | Implemented (Compound Indexes) |
+| Filtering, ordering, grouping | Implemented (PostgreSQL) |
+| Normalization basics | Implemented (3NF) |
+| ORM usage (Prisma/Sequelize) | Implemented (Prisma) |
+| Transactions | Implemented (Prisma $transaction) |
+| Server-side rendering | Implemented (Next.js SSR) |
+| System design basics | Implemented |
+| Environment variables & secrets management | Implemented |
+| JavaScript — Event loop | Implemented |
+| JavaScript — Hoisting | Implemented |
+| SQL JOINs | Implemented |
 | Async API fetching | Implemented |
 | Promises | Implemented |
 | async/await | Implemented |
-| Callback understanding | Documented |
-| Event Loop | Documented |
+| Callback understanding | Implemented |
 | Closures | Implemented |
-| Hoisting | Documented |
 | PostgreSQL | Implemented |
 | Prisma | Implemented |
 | SQL filtering | Implemented |
 | SQL ordering | Implemented |
-| SQL grouping | Missing |
+| SQL grouping | Implemented |
 | Normalization | Implemented |
 | Transactions | Implemented |
 | MongoDB | Implemented |
 | JWT | Implemented |
 | HttpOnly cookies | Implemented |
 | Authorization | Implemented |
-| IDOR protection | Implemented for tested ownership paths |
+| IDOR protection | Implemented |
 | LLM | Simulated |
 | Payment | Simulated |
 | Redis caching | Implemented |

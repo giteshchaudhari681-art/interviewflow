@@ -1,15 +1,4 @@
-process.env.JWT_SECRET = 'fallback_secret';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import request from 'supertest';
-import express from 'express';
-import { register, login } from '../src/controllers/auth';
-import { validate } from '../src/middleware/validate';
-import { registerSchema, loginSchema } from '../src/utils/validation';
-
-const app = express();
-app.use(express.json());
-app.post('/api/auth/register', validate(registerSchema), register);
-app.post('/api/auth/login', validate(loginSchema), login);
 
 vi.mock('../src/db/prisma', () => ({
   default: {
@@ -21,9 +10,22 @@ vi.mock('../src/db/prisma', () => ({
   checkPostgresConnection: vi.fn()
 }));
 
+process.env.JWT_SECRET = 'fallback_secret';
+
+import request from 'supertest';
+import express from 'express';
+import { register, login } from '../src/controllers/auth';
+import { validate } from '../src/middleware/validate';
+import { registerSchema, loginSchema } from '../src/utils/validation';
 import prisma from '../src/db/prisma';
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
+
+const app = express();
+app.use(express.json());
+app.post('/api/auth/register', validate(registerSchema), register);
+app.post('/api/auth/login', validate(loginSchema), login);
+
 
 describe('Auth API', () => {
   beforeEach(() => {
