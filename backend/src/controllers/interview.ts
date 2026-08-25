@@ -96,14 +96,7 @@ export const updateInterview = async (req: AuthRequest, res: Response) => {
     if (!userId) return res.status(401).json({ success: false, message: 'Unauthorized' });
     const { title, status } = req.body;
 
-    const existing = await prisma.interview.findFirst({
-      where: { id, userId },
-      include: {
-        user: {
-          select: { id: true, email: true, name: true }
-        }
-      }
-    });
+    const existing = await prisma.interview.findFirst({ where: { id, userId } });
     if (!existing) return res.status(404).json({ success: false, message: 'Interview not found' });
 
     const updated = await prisma.interview.update({

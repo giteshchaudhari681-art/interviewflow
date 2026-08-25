@@ -4,6 +4,3 @@ node_modules
 
 /src/generated/prisma
 /uploads
-src/**/*.js
-src/**/*.d.ts
-src/**/*.js.map

@@ -34,11 +34,6 @@ export const register = async (req: Request, res: Response) => {
     res.status(201).json({
       success: true,
       message: 'User registered successfully',
-      data: {
-        id: user.id,
-        name: user.name,
-        email: user.email,
-      },
     });
   } catch (error) {
     console.error('Registration error:', error);
@@ -56,8 +51,7 @@ export const login = async (req: Request, res: Response) => {
     }
 
     // Password hashing: Verify provided password against bcrypt hash
-    const hashToCompare = user.passwordHash || (user as any).password;
-    const isPasswordValid = await bcrypt.compare(password, hashToCompare);
+    const isPasswordValid = await bcrypt.compare(password, user.passwordHash);
     if (!isPasswordValid) {
       return res.status(401).json({ success: false, message: 'Invalid credentials' });
     }
